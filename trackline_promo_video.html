@@ -552,6 +552,145 @@
     .style-whiteboard .infographic-main-text { color: #0f172a !important; }
     .style-whiteboard .infographic-sub-text { color: #475569 !important; }
 
+    /* V4.5 KINETIC MOTION-GRAPHICS BROADCAST ENGINE */
+    @keyframes kenBurns {
+      0% { transform: scale(1) translate(0, 0); }
+      50% { transform: scale(1.08) translate(-12px, -8px); }
+      100% { transform: scale(1) translate(0, 0); }
+    }
+
+    @keyframes laserSweep {
+      0% { top: 0%; opacity: 0.8; }
+      50% { top: 85%; opacity: 1; }
+      100% { top: 0%; opacity: 0.8; }
+    }
+
+    @keyframes cursorClick {
+      0% { transform: translate(45px, 45px) scale(1); }
+      70% { transform: translate(0px, 0px) scale(1); }
+      85% { transform: translate(0px, 0px) scale(0.85); }
+      100% { transform: translate(0px, 0px) scale(1); }
+    }
+
+    @keyframes stampIn {
+      0% { transform: scale(3) rotate(-15deg); opacity: 0; }
+      70% { transform: scale(0.9) rotate(-6deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-6deg); opacity: 1; }
+    }
+
+    .scene-bg {
+      position: absolute;
+      inset: 0;
+      animation: kenBurns 18s infinite ease-in-out;
+      background-size: cover;
+      background-position: center;
+      z-index: 1;
+      opacity: 0.32;
+    }
+
+    .motion-hud {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      width: 100%;
+      max-width: 820px;
+    }
+
+    .scanner-box {
+      position: relative;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      border-radius: 14px;
+      padding: 18px 24px;
+      width: 100%;
+      max-width: 620px;
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(244, 63, 94, 0.18);
+    }
+
+    .laser-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #f43f5e, transparent);
+      box-shadow: 0 0 12px #f43f5e;
+      animation: laserSweep 2.5s infinite ease-in-out;
+    }
+
+    .stamp-badge {
+      display: inline-block;
+      background-color: rgba(244, 63, 94, 0.22);
+      color: #f43f5e;
+      border: 2px solid #f43f5e;
+      padding: 6px 16px;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      border-radius: 8px;
+      animation: stampIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .kinetic-gauge {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #090d16 60%, rgba(16, 185, 129, 0.25) 100%);
+      border: 4px solid #10b981;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 25px rgba(16, 185, 129, 0.45);
+    }
+
+    .kinetic-score {
+      font-family: var(--font-mono);
+      font-size: 32px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .kinetic-checklist {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      font-size: 13px;
+      font-family: var(--font-mono);
+      color: var(--accent-emerald);
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 10px 18px;
+      border-radius: 10px;
+    }
+
+    .cta-button-card {
+      position: relative;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(6, 182, 212, 0.25));
+      border: 2px solid var(--accent-cyan);
+      padding: 16px 28px;
+      border-radius: 14px;
+      box-shadow: 0 0 30px rgba(6, 182, 212, 0.3);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cursor-icon {
+      position: absolute;
+      bottom: -14px;
+      right: 18px;
+      width: 24px;
+      height: 24px;
+      animation: cursorClick 3s infinite ease-in-out;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.6));
+    }
+
     /* SVGs Inline Support */
     .icon {
       width: 16px;
@@ -574,7 +713,10 @@
       <span>TrackLine AI</span>
       <span class="brand-badge">Official 45s Promo Player</span>
     </div>
-    <div style="display: flex; align-items: center; gap: 10px;">
+    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+      <span style="font-size: 12px; color: var(--accent-rose); font-weight: 700; background: rgba(244, 63, 94, 0.12); border: 1px solid rgba(244, 63, 94, 0.35); padding: 4px 10px; border-radius: 6px;">
+        ⚖️ AI Acknowledged: Script, Voiceover &amp; 16:9 Storyboards are Synthetic Media (FTC/EU Compliant)
+      </span>
       <a href="trackline_marketing_clip.mp3" download="trackline_marketing_clip.mp3" class="btn-action">
         <svg class="icon" style="color: var(--accent-emerald);" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
         <span>Download Official MP3</span>
@@ -590,23 +732,27 @@
   <div class="mode-toolbar">
     <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center;">
       <span style="font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Preview Mode:</span>
-      <button id="tab-mashup-mode" class="mode-tab-btn active" style="padding: 4px 10px; font-size: 11px;" onclick="setPlayerMode('mashup')">⚡ Mashup</button>
-      <button id="tab-video-mode" class="mode-tab-btn" style="padding: 4px 10px; font-size: 11px;" onclick="setPlayerMode('video')">🎬 Video Only</button>
+      <button id="tab-cvideo-mode" class="mode-tab-btn active" style="padding: 6px 14px; font-size: 12px; font-weight: 800; border-radius: 8px; cursor: pointer; color: var(--accent-emerald);" onclick="setPlayerMode('cvideo')">🎬 C-Quality Video (.mp4)</button>
+      <button id="tab-mashup-mode" class="mode-tab-btn" style="padding: 4px 10px; font-size: 11px;" onclick="setPlayerMode('mashup')">⚡ Interactive Mashup</button>
+      <button id="tab-video-mode" class="mode-tab-btn" style="padding: 4px 10px; font-size: 11px;" onclick="setPlayerMode('video')">🎬 Storyboard Only</button>
       <button id="tab-voice-mode" class="mode-tab-btn" style="padding: 4px 10px; font-size: 11px;" onclick="setPlayerMode('voice')">🎙️ Voice Only</button>
     </div>
 
     <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center;">
-      <span style="font-size: 11px; font-weight: 700; color: var(--accent-cyan); text-transform: uppercase;">🎨 AI Video Style:</span>
-      <button id="style-btn-info" class="mode-tab-btn active" style="padding: 4px 10px; font-size: 11px; border-color: var(--accent-cyan);" onclick="setAIVideoStyle('infographic')">📊 Kinetic Infographic</button>
-      <button id="style-btn-cyber" class="mode-tab-btn" style="padding: 4px 10px; font-size: 11px;" onclick="setAIVideoStyle('cyberpunk')">🎬 Cyberpunk Studio</button>
-      <button id="style-btn-whiteboard" class="mode-tab-btn" style="padding: 4px 10px; font-size: 11px;" onclick="setAIVideoStyle('whiteboard')">📝 Whiteboard Explainer</button>
+      <a href="trackline_c_quality_promo.mp4" download="trackline_c_quality_promo.mp4" class="btn-action" style="font-size: 11px; border-color: var(--accent-emerald); color: var(--accent-emerald);">📥 Download .MP4 (13 MB)</a>
+      <a href="trackline_c_quality_promo.webm" download="trackline_c_quality_promo.webm" class="btn-action" style="font-size: 11px;">📥 Download .WEBM (21 MB)</a>
     </div>
   </div>
 
   <!-- INTERACTIVE MARKETING CLIP PLAYER -->
   <div class="player-container">
-    <!-- Visual Slide Screen -->
-    <div class="visual-screen style-infographic" id="visual-screen-box">
+    <!-- Real C-Quality Video Screen (Default Active) -->
+    <div id="cquality-video-screen" style="width: 100%; height: 480px; background: #000; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+      <video id="cvideo-player" src="trackline_c_quality_promo.mp4" controls autoplay playsinline loop style="width: 100%; height: 100%; object-fit: contain;"></video>
+    </div>
+
+    <!-- Visual Slide Screen (Hidden by default when in C-Quality mode) -->
+    <div class="visual-screen style-infographic" id="visual-screen-box" style="display: none;">
       <!-- Live Animated Infographic Stage -->
       <div id="vp-infographic-stage" style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; z-index: 5; pointer-events: none;">
         <div id="vp-infographic-widget" class="infographic-widget">
@@ -617,61 +763,68 @@
       </div>
 
       <!-- SCENE 1: HOOK (0s - 12s) -->
-      <div id="scene-1" class="scene scene-1 active" style="background: linear-gradient(rgba(8,12,20,0.82), rgba(8,12,20,0.92)), url('storyboard_beat1.jpg') center/cover no-repeat;">
-        <div class="scene-badge">Beat 1: Pattern-Interrupt Hook (0s – 12s)</div>
-        <h2 class="scene-title">Stop Letting Generic AI Ruin Your Creator Voice.</h2>
-        <p class="scene-desc" id="s1-desc">
-          When you ask standard AI for a video script, you get robotic intros and 500 words of filler that viewers skip in three seconds.
-        </p>
-        
-        <!-- Storyboard Visual Cue Box -->
-        <div class="storyboard-cue-box" id="s1-cue">
-          <strong>🎬 Video / B-Roll Cue:</strong> Split screen. Left side shows a boring AI text document scrolling infinitely. Right side shows creator looking frustrated. Red warning tag: 'AI Filler Detected'.
-        </div>
-
-        <div class="demo-visual-card" id="s1-card" style="margin-top: 16px;">
-          <span style="color: var(--accent-rose); font-weight: 700;">⚠️ 40% Retention Drop:</span>
-          <span>"In today's fast-paced world, without further ado..."</span>
+      <div id="scene-1" class="scene scene-1 active">
+        <div class="scene-bg" style="background-image: url('storyboard_beat1.jpg');"></div>
+        <div class="motion-hud">
+          <div class="scene-badge">Beat 1: Pattern-Interrupt Hook (0s – 12s)</div>
+          <h2 class="scene-title">Stop Letting Generic AI Ruin Your Creator Voice.</h2>
+          <p class="scene-desc" id="s1-desc">
+            When you ask standard AI for a video script, you get robotic intros and 500 words of filler that viewers skip in three seconds.
+          </p>
+          
+          <!-- Kinetic Laser Scanner & Stamp Box -->
+          <div class="scanner-box" id="s1-cue">
+            <div class="laser-line"></div>
+            <div style="font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); margin-bottom: 10px;">
+              [SCANNING SCRIPT DOC] • "In today's fast-paced world, without further ado..."
+            </div>
+            <div class="stamp-badge">⚠️ ROBOTIC FILLER: 40% RETENTION DROP</div>
+          </div>
         </div>
       </div>
 
       <!-- SCENE 2: MECHANISM (12s - 32s) -->
-      <div id="scene-2" class="scene scene-2" style="background: linear-gradient(rgba(8,12,20,0.82), rgba(8,12,20,0.92)), url('storyboard_beat2.jpg') center/cover no-repeat;">
-        <div class="scene-badge">Beat 2: The Guardrail Solution (12s – 33s)</div>
-        <h2 class="scene-title">Time-Mapped Beats + Real-Time Guardrails.</h2>
-        <p class="scene-desc" id="s2-desc">
-          TrackLine AI is a zero-login studio that enforces your voice profile, audits banned clichés, and scores your script before you ever hit record.
-        </p>
+      <div id="scene-2" class="scene scene-2">
+        <div class="scene-bg" style="background-image: url('storyboard_beat2.jpg');"></div>
+        <div class="motion-hud">
+          <div class="scene-badge">Beat 2: The Guardrail Solution (12s – 33s)</div>
+          <h2 class="scene-title">Time-Mapped Beats + Real-Time Guardrails.</h2>
+          <p class="scene-desc" id="s2-desc">
+            TrackLine AI is a zero-login studio that enforces your voice profile, audits banned clichés, and scores your script before you ever hit record.
+          </p>
 
-        <!-- Storyboard Visual Cue Box -->
-        <div class="storyboard-cue-box" id="s2-cue">
-          <strong>🎬 Video / B-Roll Cue:</strong> Fast zoom into TrackLine AI studio interface. Mouse configures WPM slider and Must-Avoid rules. Highlight glowing 98/100 circular score gauge popping up on screen.
-        </div>
-
-        <div class="demo-visual-card" id="s2-card" style="border-color: var(--accent-emerald); margin-top: 16px;">
-          <div class="score">98/100</div>
-          <div style="text-align: left;">
-            <div style="font-weight: 700; color: #fff;">Retention Profile: Elite</div>
-            <div style="font-size: 12px; color: var(--text-muted);">0 AI Clichés • Perfect <60s Hook • 100% B-Roll Alignment</div>
+          <!-- Kinetic Gauge & Live Compliance Checklist -->
+          <div id="s2-cue" style="display: flex; flex-direction: column; align-items: center; gap: 14px;">
+            <div class="kinetic-gauge">
+              <span class="kinetic-score">98</span>
+              <span style="font-size: 10px; font-weight: 700; color: var(--accent-emerald);">ELITE</span>
+            </div>
+            <div class="kinetic-checklist">
+              <span>[✓] 150 WPM Pacing Locked</span>
+              <span>[✓] 0 Banned Clichés</span>
+              <span>[✓] FTC Sponsor Rules Enforced</span>
+            </div>
           </div>
         </div>
       </div>
 
       <!-- SCENE 3: CTA (32s - 45s) -->
-      <div id="scene-3" class="scene scene-3" style="background: linear-gradient(rgba(8,12,20,0.82), rgba(8,12,20,0.92)), url('storyboard_beat3.jpg') center/cover no-repeat;">
-        <div class="scene-badge">Beat 3: Takeaway &amp; CTA (33s – 43s)</div>
-        <h2 class="scene-title">Stop Sounding Like Everyone Else.</h2>
-        <p class="scene-desc" id="s3-desc">
-          Launch your free TrackLine AI studio today and keep your AI co-writer on track.
-        </p>
+      <div id="scene-3" class="scene scene-3">
+        <div class="scene-bg" style="background-image: url('storyboard_beat3.jpg');"></div>
+        <div class="motion-hud">
+          <div class="scene-badge">Beat 3: Takeaway &amp; CTA (33s – 43s)</div>
+          <h2 class="scene-title">Stop Sounding Like Everyone Else.</h2>
+          <p class="scene-desc" id="s3-desc">
+            Launch your free TrackLine AI studio today and keep your AI co-writer on track.
+          </p>
 
-        <!-- Storyboard Visual Cue Box -->
-        <div class="storyboard-cue-box" id="s3-cue">
-          <strong>🎬 Video / B-Roll Cue:</strong> Host on camera smiling. Overlay sleek URL banner: 'trackline.ai • Free MVP Mode • Zero Login Required'. Subtitle graphic animation.
-        </div>
-
-        <div class="demo-visual-card" id="s3-card" style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(6, 182, 212, 0.2)); border-color: var(--accent-cyan); margin-top: 16px;">
-          <span style="font-weight: 800; font-size: 18px; color: #fff;">⚡ Try Free MVP Edition • trackline.ai</span>
+          <!-- Kinetic CTA Button with Animated Clicking Cursor -->
+          <div class="cta-button-card" id="s3-cue">
+            <span style="font-weight: 800; font-size: 20px; color: #fff;">⚡ LAUNCH FREE STUDIO • trackline.ai</span>
+            <svg class="cursor-icon" viewBox="0 0 24 24" fill="#fff" stroke="#000" stroke-width="2">
+              <polygon points="3 3 10 21 13 14 20 11 3 3"/>
+            </svg>
+          </div>
         </div>
       </div>
 
@@ -889,9 +1042,30 @@
 
     function setPlayerMode(mode) {
       currentMode = mode;
-      document.getElementById('tab-video-mode').className = mode === 'video' ? 'mode-tab-btn active' : 'mode-tab-btn';
-      document.getElementById('tab-voice-mode').className = mode === 'voice' ? 'mode-tab-btn active' : 'mode-tab-btn';
-      document.getElementById('tab-mashup-mode').className = mode === 'mashup' ? 'mode-tab-btn active' : 'mode-tab-btn';
+      const tCVid = document.getElementById('tab-cvideo-mode');
+      const tMashup = document.getElementById('tab-mashup-mode');
+      const tVideo = document.getElementById('tab-video-mode');
+      const tVoice = document.getElementById('tab-voice-mode');
+      if (tCVid) tCVid.className = mode === 'cvideo' ? "mode-tab-btn active" : "mode-tab-btn";
+      if (tMashup) tMashup.className = mode === 'mashup' ? "mode-tab-btn active" : "mode-tab-btn";
+      if (tVideo) tVideo.className = mode === 'video' ? "mode-tab-btn active" : "mode-tab-btn";
+      if (tVoice) tVoice.className = mode === 'voice' ? "mode-tab-btn active" : "mode-tab-btn";
+
+      const cvScreen = document.getElementById('cquality-video-screen');
+      const visScreen = document.getElementById('visual-screen-box');
+      const cvPlayer = document.getElementById('cvideo-player');
+
+      if (mode === 'cvideo') {
+        if (cvScreen) cvScreen.style.display = 'flex';
+        if (visScreen) visScreen.style.display = 'none';
+        if (audio) audio.pause();
+        if (cvPlayer) cvPlayer.play();
+        return;
+      } else {
+        if (cvScreen) cvScreen.style.display = 'none';
+        if (visScreen) visScreen.style.display = 'flex';
+        if (cvPlayer) cvPlayer.pause();
+      }
 
       const cue1 = document.getElementById('s1-cue');
       const cue2 = document.getElementById('s2-cue');
